@@ -170,13 +170,14 @@ ArchProof 是基于工程决策证据链的架构一致性审查平台：
 - Markdown Finding：src/payments/http.py:2，ADR + 历史 PR 两份 URL；
 - demo GIF：生成并进行首帧视觉检查；
 - 临时 PostgreSQL 18 + pgvector：真实 Alembic migration、FTS/vector query、HNSW/GIN
-  index 和错误租户过滤通过；临时服务随后停止。
+  index 和错误租户过滤通过；临时服务随后停止；
+- GitHub Actions：初始提交 `71777b8` 的
+  [CI run 29156855031](https://github.com/Coratch/ArchProof/actions/runs/29156855031) 成功，远端
+  PostgreSQL 16 migration、lint、mypy、测试、demo 和 golden evaluation 全部通过。
 
-PostgreSQL CI job 使用 pgvector/pgvector:pg16 服务，运行 migration 和标记为 postgres 的
-FTS/vector/tenant/index 测试。远端仓库为
-[Coratch/ArchProof](https://github.com/Coratch/ArchProof)，CI 历史以仓库的
-[Actions 页面](https://github.com/Coratch/ArchProof/actions/workflows/ci.yml)为准；同一测试也已在
-本机真实 PostgreSQL 18 + pgvector 上执行。
+远端仓库为 [Coratch/ArchProof](https://github.com/Coratch/ArchProof)。PostgreSQL CI job 使用
+pgvector/pgvector:pg16 服务，运行 migration 和标记为 postgres 的 FTS/vector/tenant/index
+测试；同一路径也已在本机真实 PostgreSQL 18 + pgvector 上执行。
 
 ## 6. 关键文件
 
@@ -195,7 +196,7 @@ FTS/vector/tenant/index 测试。远端仓库为
 ## 7. 已知限制
 
 - 尚未创建 tag/release，也没有发布包或部署托管服务。
-- PostgreSQL 已做单次真实功能验证，但没有 pg16 CI 结果、负载测试或版本矩阵。
+- PostgreSQL 已通过本机 pg18 和远端 pg16 功能验证，但没有负载测试或更广版本矩阵。
 - GitHub 和 OpenAI 使用受控 MockTransport 验证；没有真实凭据或 staging run。
 - golden dataset 只有四个合成用例，不能证明真实模型准确率、召回率或泛化。
 - demo Provider 只识别一个固定规则。

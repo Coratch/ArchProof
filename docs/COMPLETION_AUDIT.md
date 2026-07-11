@@ -26,6 +26,11 @@ vector index. The PostgreSQL test then executed an embedding-backed cosine + FTS
 index names, and verified that a wrong tenant returns no decision. The first run exposed a tuple/list
 pgvector binding defect; the code was corrected and the same test passed.
 
+The initial public commit `71777b8` also passed
+[GitHub Actions run 29156855031](https://github.com/Coratch/ArchProof/actions/runs/29156855031):
+PostgreSQL 16 migration, lint, strict type checking, the full test suite, demo reproduction, and the
+golden evaluation all completed successfully.
+
 ## MVP acceptance
 
 | Requirement | Evidence | Result |
@@ -100,12 +105,12 @@ GITHUB_APP_SETUP and PROJECT_CONTEXT.
 | Roadmap/project memory | ROADMAP.md and PROJECT_CONTEXT.md | Complete |
 | Contribution/security/conduct | CONTRIBUTING, SECURITY, CODE_OF_CONDUCT | Complete |
 | License/changelog | Apache-2.0 LICENSE and CHANGELOG | Complete |
-| CI and templates | GitHub Actions, Dependabot, Issue/PR templates, remote Actions history | Configuration present and YAML parsed; remote status is linked from README |
+| CI and templates | GitHub Actions run 29156855031, Dependabot, Issue/PR templates | Proven remotely; configuration also parsed locally |
 | Quantified quality/cost/latency | precision/recall/accuracy on 1 positive + 3 negatives, cost, latency | Measured; synthetic limitation explicit |
 
 The canonical public repository is
-[Coratch/ArchProof](https://github.com/Coratch/ArchProof). No tag, release, star, or adoption claim is
-made by this Phase 0–4 audit.
+[Coratch/ArchProof](https://github.com/Coratch/ArchProof), with the initial implementation on `main`.
+No tag, release, star, or adoption claim is made by this Phase 0–4 audit.
 
 ## Security requirements
 
