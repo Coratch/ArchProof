@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose a scoped improvement with evidence.
+title: "[Feature] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Which user and workflow are blocked?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: What examples, measurements, or incidents demonstrate the need?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Minimal proposal
+      description: Include boundaries and what should remain out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How would we prove the change works without increasing unsupported findings?
+    validations:
+      required: true

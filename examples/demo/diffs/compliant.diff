@@ -1,0 +1,12 @@
+diff --git a/src/payments/http.py b/src/payments/http.py
+index 6a1b111..7b2c222 100644
+--- a/src/payments/http.py
++++ b/src/payments/http.py
+@@ -1,6 +1,7 @@
+ from fastapi import APIRouter
++from payments.application import PaymentsService
+ 
+ router = APIRouter()
+ 
+ def get_payment(payment_id: str):
+     return PaymentsService().get_payment(payment_id)

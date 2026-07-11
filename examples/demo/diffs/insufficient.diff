@@ -1,0 +1,9 @@
+diff --git a/docs/runbook.md b/docs/runbook.md
+index 1a1b111..2b2c222 100644
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -3,3 +3,4 @@
+ ## Payment operations
+ 
+ Use the service dashboard when investigating a failed payment.
++Escalate unresolved incidents to the payments team.

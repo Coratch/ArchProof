@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.coverage
+.artifacts/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.secrets/
+.venv/
+__pycache__/
+*.egg-info/
+*.py[cod]
+build/
+dist/
+htmlcov/
+eval-results.local.json

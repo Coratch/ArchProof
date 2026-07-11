@@ -1,0 +1,73 @@
+{
+  "dataset_version": "1.0.0",
+  "analysis_version": "archproof-v1",
+  "provider": "demo-deterministic",
+  "cases": 4,
+  "passed": 4,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "abstain_rate": 0.5,
+  "finding_precision": 1.0,
+  "finding_recall": 1.0,
+  "case_classification_accuracy": 1.0,
+  "confusion_counts": {
+    "true_positive": 1,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 3
+  },
+  "unsupported_findings": 0,
+  "mean_latency_ms": 0.226,
+  "total_cost_microusd": 0,
+  "case_results": [
+    {
+      "id": "active-decision-violation",
+      "passed": true,
+      "errors": [],
+      "outcome": "completed_with_findings",
+      "findings": 1,
+      "latency_ms": 0.546,
+      "input_tokens": 46,
+      "output_tokens": 5,
+      "cost_microusd": 0
+    },
+    {
+      "id": "compatible-change",
+      "passed": true,
+      "errors": [],
+      "outcome": "completed_without_findings",
+      "findings": 0,
+      "latency_ms": 0.219,
+      "input_tokens": 39,
+      "output_tokens": 0,
+      "cost_microusd": 0
+    },
+    {
+      "id": "insufficient-evidence",
+      "passed": true,
+      "errors": [],
+      "outcome": "abstained",
+      "findings": 0,
+      "latency_ms": 0.077,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_microusd": 0
+    },
+    {
+      "id": "deprecated-decision",
+      "passed": true,
+      "errors": [],
+      "outcome": "abstained",
+      "findings": 0,
+      "latency_ms": 0.062,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_microusd": 0
+    }
+  ],
+  "limitations": [
+    "The dataset is intentionally small and synthetic.",
+    "The deterministic demo provider does not measure real model quality.",
+    "Latency excludes network, GitHub, OpenAI, and PostgreSQL."
+  ]
+}

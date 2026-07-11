@@ -1,0 +1,13 @@
+diff --git a/src/payments/http.py b/src/payments/http.py
+index 6a1b111..7b2c222 100644
+--- a/src/payments/http.py
++++ b/src/payments/http.py
+@@ -1,6 +1,8 @@
+ from fastapi import APIRouter
++from payments.persistence import payment_repository
+ 
+ router = APIRouter()
+ 
++# Repository access bypasses the application service.
+ def get_payment(payment_id: str):
+     return payment_repository.get(payment_id)

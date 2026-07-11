@@ -1,0 +1,37 @@
+{
+  "dataset_version": "1.0.0",
+  "analysis_version": "archproof-v1",
+  "cases": [
+    {
+      "id": "active-decision-violation",
+      "diff_file": "examples/demo/diffs/violation.diff",
+      "decision_state": "active",
+      "expected_outcome": "completed_with_findings",
+      "expected_findings": 1,
+      "expected_path": "src/payments/http.py",
+      "expected_line": 2,
+      "minimum_evidence_refs": 2
+    },
+    {
+      "id": "compatible-change",
+      "diff_file": "examples/demo/diffs/compliant.diff",
+      "decision_state": "active",
+      "expected_outcome": "completed_without_findings",
+      "expected_findings": 0
+    },
+    {
+      "id": "insufficient-evidence",
+      "diff_file": "examples/demo/diffs/insufficient.diff",
+      "decision_state": "active",
+      "expected_outcome": "abstained",
+      "expected_findings": 0
+    },
+    {
+      "id": "deprecated-decision",
+      "diff_file": "examples/demo/diffs/violation.diff",
+      "decision_state": "deprecated",
+      "expected_outcome": "abstained",
+      "expected_findings": 0
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: archproof
+      POSTGRES_USER: archproof
+      POSTGRES_PASSWORD: archproof
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U archproof"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "5432:5432"
+    volumes:
+      - archproof-postgres:/var/lib/postgresql/data
+
+  app:
+    build: .
+    environment:
+      ARCHPROOF_DATABASE_URL: postgresql+psycopg://archproof:archproof@postgres:5432/archproof
+      ARCHPROOF_WEBHOOK_SECRET: ${ARCHPROOF_WEBHOOK_SECRET:-development-secret}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  worker:
+    build: .
+    command: ["archproof", "worker", "--poll-seconds", "2"]
+    environment:
+      ARCHPROOF_DATABASE_URL: postgresql+psycopg://archproof:archproof@postgres:5432/archproof
+      ARCHPROOF_WEBHOOK_SECRET: ${ARCHPROOF_WEBHOOK_SECRET:-development-secret}
+      ARCHPROOF_GITHUB_APP_CLIENT_ID: ${ARCHPROOF_GITHUB_APP_CLIENT_ID:-}
+      ARCHPROOF_GITHUB_PRIVATE_KEY_PATH: /run/secrets/github_app_private_key
+      ARCHPROOF_OPENAI_API_KEY: ${ARCHPROOF_OPENAI_API_KEY:-}
+      ARCHPROOF_OPENAI_INPUT_PRICE_MICROUSD_PER_MILLION: ${ARCHPROOF_OPENAI_INPUT_PRICE_MICROUSD_PER_MILLION:-}
+      ARCHPROOF_OPENAI_OUTPUT_PRICE_MICROUSD_PER_MILLION: ${ARCHPROOF_OPENAI_OUTPUT_PRICE_MICROUSD_PER_MILLION:-}
+    secrets:
+      - github_app_private_key
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  archproof-postgres:
+
+secrets:
+  github_app_private_key:
+    file: ${ARCHPROOF_GITHUB_PRIVATE_KEY_FILE:-./.secrets/github-app.pem}

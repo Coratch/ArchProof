@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a reproducible ArchProof defect.
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include repository secrets, private source code, tokens, or full prompts.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Provide sanitized fixtures and exact commands.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ArchProof version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Local CLI/demo
+        - GitHub webhook/check
+        - PostgreSQL migration/retrieval
+        - OpenAI provider
+        - Documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed secrets and private repository content.
+          required: true
