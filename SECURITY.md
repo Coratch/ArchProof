@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-ArchProof is pre-1.0. Security fixes target the latest main branch and latest tagged 0.x release when
+ArchProof is pre-1.0. Security fixes target the latest master branch and latest tagged 0.x release when
 one exists. No older-version support window is promised yet.
 
 ## Report privately

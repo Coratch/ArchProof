@@ -3,7 +3,7 @@
 本文件是跨会话的权威项目记忆。事实以当前工作区、测试和命令输出为准；聊天记录不是
 完成证据。重要技术取舍写入 ADR。
 
-- 最后更新：2026-07-11
+- 最后更新：2026-07-13
 - 当前阶段：Phase 0–4 的 v0.1 MVP 基线已实现
 - 仓库成熟度：可执行、可测试的开源 MVP
 - 当前版本：0.1.0（尚未创建 GitHub Release 或 tag）
@@ -175,9 +175,10 @@ ArchProof 是基于工程决策证据链的架构一致性审查平台：
   [CI run 29156855031](https://github.com/Coratch/ArchProof/actions/runs/29156855031) 成功，远端
   PostgreSQL 16 migration、lint、mypy、测试、demo 和 golden evaluation 全部通过。
 
-远端仓库为 [Coratch/ArchProof](https://github.com/Coratch/ArchProof)。PostgreSQL CI job 使用
-pgvector/pgvector:pg16 服务，运行 migration 和标记为 postgres 的 FTS/vector/tenant/index
-测试；同一路径也已在本机真实 PostgreSQL 18 + pgvector 上执行。
+远端仓库为 [Coratch/ArchProof](https://github.com/Coratch/ArchProof)，默认且受保护分支为
+`master`；原 `main` 已删除。PostgreSQL CI job 使用 pgvector/pgvector:pg16 服务，运行
+migration 和标记为 postgres 的 FTS/vector/tenant/index 测试；同一路径也已在本机真实
+PostgreSQL 18 + pgvector 上执行。
 
 ## 6. 关键文件
 

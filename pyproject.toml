@@ -36,7 +36,7 @@ dependencies = [
 Homepage = "https://github.com/Coratch/ArchProof"
 Repository = "https://github.com/Coratch/ArchProof.git"
 Issues = "https://github.com/Coratch/ArchProof/issues"
-Changelog = "https://github.com/Coratch/ArchProof/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/Coratch/ArchProof/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [

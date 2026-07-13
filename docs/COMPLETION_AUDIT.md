@@ -109,7 +109,7 @@ GITHUB_APP_SETUP and PROJECT_CONTEXT.
 | Quantified quality/cost/latency | precision/recall/accuracy on 1 positive + 3 negatives, cost, latency | Measured; synthetic limitation explicit |
 
 The canonical public repository is
-[Coratch/ArchProof](https://github.com/Coratch/ArchProof), with the initial implementation on `main`.
+[Coratch/ArchProof](https://github.com/Coratch/ArchProof), with the implementation history on `master`.
 No tag, release, star, or adoption claim is made by this Phase 0–4 audit.
 
 ## Security requirements
