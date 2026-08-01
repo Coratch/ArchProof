@@ -40,7 +40,7 @@ Changelog = "https://github.com/Coratch/ArchProof/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
-  "mypy>=1.14,<2",
+  "mypy>=1.14,<3",
   "Pillow>=11,<13",
   "pytest>=8.3,<9",
   "pytest-cov>=6,<7",
